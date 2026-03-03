@@ -77,6 +77,14 @@ export async function runNonInteractiveOnboardingLocal(params: {
 
   nextConfig = applyNonInteractiveSkillsConfig({ nextConfig, opts, runtime });
 
+  const { setupAlienIdOnboarding } = await import("../onboard-alienid.js");
+  const alienIdOnboarding = await setupAlienIdOnboarding({
+    cfg: nextConfig,
+    opts,
+    runtime,
+  });
+  nextConfig = alienIdOnboarding.cfg;
+
   nextConfig = applyWizardMetadata(nextConfig, { command: "onboard", mode });
   await writeConfigFile(nextConfig);
   logConfigUpdated(runtime);
@@ -129,6 +137,11 @@ export async function runNonInteractiveOnboardingLocal(params: {
     daemonRuntime: opts.installDaemon ? daemonRuntimeRaw : undefined,
     skipSkills: Boolean(opts.skipSkills),
     skipHealth: Boolean(opts.skipHealth),
+    alienId: {
+      enabled: alienIdOnboarding.enabled,
+      providerAddress: alienIdOnboarding.providerAddress,
+      oidcOrigin: alienIdOnboarding.oidcOrigin,
+    },
   });
 
   if (!opts.json) {

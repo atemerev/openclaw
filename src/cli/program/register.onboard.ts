@@ -115,6 +115,13 @@ export function registerOnboardCommand(program: Command) {
     .option("--daemon-runtime <runtime>", "Daemon runtime: node|bun")
     .option("--skip-channels", "Skip channel setup")
     .option("--skip-skills", "Skip skills setup")
+    .option("--alien-id-demo", "Enable Alien ID ownership-signature demo setup")
+    .option("--skip-alien-id", "Skip Alien ID demo setup")
+    .option("--alien-id-plugin-path <dir>", "Alien ID demo plugin directory")
+    .option("--alien-id-provider-address <address>", "Alien provider address")
+    .option("--alien-id-sso-base-url <url>", "Alien SSO base URL")
+    .option("--alien-id-owner-profile-url <url>", "Alien owner profile URL")
+    .option("--alien-id-oidc-origin <origin>", "Alien OIDC Origin header for SPA authorize flow")
     .option("--skip-health", "Skip health check")
     .option("--skip-ui", "Skip Control UI/TUI prompts")
     .option("--node-manager <name>", "Node manager for skills: npm|pnpm|bun")
@@ -188,6 +195,13 @@ export function registerOnboardCommand(program: Command) {
           daemonRuntime: opts.daemonRuntime as GatewayDaemonRuntime | undefined,
           skipChannels: Boolean(opts.skipChannels),
           skipSkills: Boolean(opts.skipSkills),
+          alienIdDemo: opts.alienIdDemo === true ? true : undefined,
+          skipAlienId: Boolean(opts.skipAlienId),
+          alienIdPluginPath: opts.alienIdPluginPath as string | undefined,
+          alienIdProviderAddress: opts.alienIdProviderAddress as string | undefined,
+          alienIdSsoBaseUrl: opts.alienIdSsoBaseUrl as string | undefined,
+          alienIdOwnerProfileUrl: opts.alienIdOwnerProfileUrl as string | undefined,
+          alienIdOidcOrigin: opts.alienIdOidcOrigin as string | undefined,
           skipHealth: Boolean(opts.skipHealth),
           skipUi: Boolean(opts.skipUi),
           nodeManager: opts.nodeManager as NodeManagerChoice | undefined,

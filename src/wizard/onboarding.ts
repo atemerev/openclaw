@@ -484,8 +484,24 @@ export async function runOnboardingWizard(
   const { setupInternalHooks } = await import("../commands/onboard-hooks.js");
   nextConfig = await setupInternalHooks(nextConfig, runtime, prompter);
 
+  const { maybeRunAlienIdLoginDuringOnboarding, setupAlienIdOnboarding } =
+    await import("../commands/onboard-alienid.js");
+  const alienIdOnboardingResult = await setupAlienIdOnboarding({
+    cfg: nextConfig,
+    opts,
+    runtime,
+    prompter,
+  });
+  nextConfig = alienIdOnboardingResult.cfg;
+
   nextConfig = onboardHelpers.applyWizardMetadata(nextConfig, { command: "onboard", mode });
   await writeConfigFile(nextConfig);
+  await maybeRunAlienIdLoginDuringOnboarding({
+    opts,
+    runtime,
+    prompter,
+    result: alienIdOnboardingResult,
+  });
 
   const { finalizeOnboardingWizard } = await import("./onboarding.finalize.js");
   const { launchedTui } = await finalizeOnboardingWizard({

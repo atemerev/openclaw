@@ -17,6 +17,11 @@ export function logNonInteractiveOnboardingJson(params: {
   daemonRuntime?: string;
   skipSkills?: boolean;
   skipHealth?: boolean;
+  alienId?: {
+    enabled: boolean;
+    providerAddress?: string;
+    oidcOrigin?: string;
+  };
 }) {
   if (!params.opts.json) {
     return;
@@ -32,6 +37,7 @@ export function logNonInteractiveOnboardingJson(params: {
         daemonRuntime: params.daemonRuntime,
         skipSkills: Boolean(params.skipSkills),
         skipHealth: Boolean(params.skipHealth),
+        alienId: params.alienId,
       },
       null,
       2,

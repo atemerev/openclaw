@@ -153,6 +153,13 @@ export type OnboardOptions = {
   /** @deprecated Legacy alias for `skipChannels`. */
   skipProviders?: boolean;
   skipSkills?: boolean;
+  alienIdDemo?: boolean;
+  skipAlienId?: boolean;
+  alienIdPluginPath?: string;
+  alienIdProviderAddress?: string;
+  alienIdSsoBaseUrl?: string;
+  alienIdOwnerProfileUrl?: string;
+  alienIdOidcOrigin?: string;
   skipHealth?: boolean;
   skipUi?: boolean;
   nodeManager?: NodeManagerChoice;
